@@ -142,7 +142,7 @@
       <!-- Email / Password Form -->
       <form id="email-auth-form" class="space-y-4">
         <div id="signup-name-field" class="hidden">
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Athlete Name</label>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Full Name</label>
           <div class="relative">
             <i data-lucide="user" class="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5"></i>
             <input type="text" id="auth-name" placeholder="e.g. Alex Mercer" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl py-3 pl-10 pr-4 text-sm text-white placeholder-slate-600 outline-none transition" />
@@ -165,42 +165,21 @@
           </div>
         </div>
 
+        <div class="flex items-center justify-between pt-1">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="auth-remember" checked class="w-4 h-4 rounded border-slate-700 bg-slate-950 text-emerald-500 focus:ring-emerald-500/40" />
+            <span class="text-xs text-slate-400">Stay signed in on this device</span>
+          </label>
+        </div>
+
         <button type="submit" id="email-submit-btn" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-bold text-sm tracking-wide shadow-lg emerald-glow transition flex items-center justify-center gap-2">
           <span>Sign In to Locker Room</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </form>
 
-      <!-- Divider -->
-      <div class="relative my-6">
-        <div class="absolute inset-0 flex items-center">
-          <div class="w-full border-t border-slate-800"></div>
-        </div>
-        <div class="relative flex justify-center text-xs uppercase">
-          <span class="bg-slate-900 px-3 text-slate-500 font-medium">Or continue with</span>
-        </div>
-      </div>
-
-      <!-- Social & Quick Guest Access -->
-      <div class="space-y-3">
-        <button type="button" id="google-signin-btn" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 text-white font-semibold text-sm transition flex items-center justify-center gap-3">
-          <svg class="w-4 h-4" viewBox="0 0 24 24">
-            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
-            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
-            <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
-            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/>
-          </svg>
-          <span>Continue with Google</span>
-        </button>
-
-        <button type="button" id="guest-signin-btn" class="w-full py-3 px-4 rounded-xl bg-slate-950 hover:bg-slate-800/80 border border-slate-800 text-emerald-400 font-semibold text-sm transition flex items-center justify-center gap-2">
-          <i data-lucide="zap" class="w-4 h-4"></i>
-          <span>Quick Demo / Guest Athlete</span>
-        </button>
-      </div>
-
       <p class="text-center text-xs text-slate-500 mt-6">
-        Each athlete gets a private cloud vault for workouts, PRs & measurements.
+        Sign up once with your email & password. Your workouts, PRs, and measurements load automatically every time you log in.
       </p>
     </div>
   </div>
@@ -292,6 +271,8 @@
           <button onclick="startRestTimer(90)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">90s</button>
           <button onclick="startRestTimer(120)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">120s</button>
           <button onclick="startRestTimer(180)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">180s</button>
+          <button onclick="adjustRestTimer(-15)" class="px-2 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition">-15s</button>
+          <button onclick="adjustRestTimer(15)" class="px-2 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-emerald-400 transition">+15s</button>
           <div class="flex items-center gap-1 ml-1">
             <input type="number" id="custom-timer-sec" placeholder="Sec" min="5" max="600" class="w-16 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white outline-none focus:border-amber-400" />
             <button onclick="startCustomTimer()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Set</button>
@@ -328,10 +309,6 @@
             <button onclick="navigateTo('logger')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg emerald-glow transition flex items-center gap-2">
               <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
               <span>Start Workout</span>
-            </button>
-            <button id="clear-sample-btn" onclick="confirmClearSampleData()" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-slate-300 text-xs font-semibold transition flex items-center gap-1.5">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>Clear Sample Data</span>
             </button>
           </div>
         </div>
@@ -614,10 +591,6 @@
               <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Tape Measurements (<span class="length-unit-label">cm</span>)</div>
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 <div>
-                  <label class="block text-[11px] text-slate-400 mb-1">Shoulders</label>
-                  <input type="number" step="0.1" id="meas-shoulders" placeholder="122.0" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white outline-none" />
-                </div>
-                <div>
                   <label class="block text-[11px] text-slate-400 mb-1">Chest</label>
                   <input type="number" step="0.1" id="meas-chest" placeholder="106.0" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white outline-none" />
                 </div>
@@ -633,6 +606,10 @@
                   <label class="block text-[11px] text-slate-400 mb-1">Thighs</label>
                   <input type="number" step="0.1" id="meas-thighs" placeholder="61.0" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white outline-none" />
                 </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Calves</label>
+                  <input type="number" step="0.1" id="meas-calves" placeholder="39.0" class="w-full bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-sm text-white outline-none" />
+                </div>
               </div>
             </div>
 
@@ -643,6 +620,11 @@
               </button>
             </div>
           </form>
+        </div>
+
+        <!-- Latest Measurements Summary Cards -->
+        <div id="physique-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <!-- Populated dynamically -->
         </div>
 
         <!-- Measurements History Table -->
@@ -658,11 +640,11 @@
                   <th class="py-3.5 px-4">Date</th>
                   <th class="py-3.5 px-4">Weight</th>
                   <th class="py-3.5 px-4">Body Fat</th>
-                  <th class="py-3.5 px-4">Shoulders</th>
                   <th class="py-3.5 px-4">Chest</th>
                   <th class="py-3.5 px-4">Waist</th>
                   <th class="py-3.5 px-4">Arms</th>
                   <th class="py-3.5 px-4">Thighs</th>
+                  <th class="py-3.5 px-4">Calves</th>
                   <th class="py-3.5 px-4 text-right">Action</th>
                 </tr>
               </thead>
@@ -729,60 +711,155 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC & FIREBASE CLOUD PERSISTENCE                        -->
+  <!-- APPLICATION LOGIC & MULTI-USER LOCALSTORAGE PERSISTENCE               -->
   <!-- ===================================================================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      updateProfile,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInAnonymously,
-      signInWithCustomToken,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      addDoc,
-      setDoc,
-      deleteDoc,
-      onSnapshot,
-      getDocs
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    // -----------------------------------------------------------------------
+    // 1. MULTI-USER LOCALSTORAGE VAULT (PER-USER ISOLATION)
+    // -----------------------------------------------------------------------
+    const USERS_STORAGE_KEY = 'ironforge_users_v1';
+    const SESSION_STORAGE_KEY = 'ironforge_active_session_v1';
 
-    // -----------------------------------------------------------------------
-    // 1. FIREBASE INITIALIZATION & SAFE FALLBACK
-    // -----------------------------------------------------------------------
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ironforge-gym-tracker';
-    let firebaseConfig = null;
-    try {
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        firebaseConfig = JSON.parse(__firebase_config);
-      }
-    } catch (e) {
-      console.warn("Firebase config parse warning:", e);
+    // Unit conversion, 1RM calculation & UI notification helpers
+    function toDisplayWeight(kg) {
+      if (kg === null || kg === undefined || isNaN(kg)) return 0;
+      const val = state.unit === 'lbs' ? Number(kg) * 2.20462 : Number(kg);
+      return Math.round(val * 10) / 10;
     }
 
-    let app = null;
-    let auth = null;
-    let db = null;
-    let firebaseReady = false;
+    function toStorageKg(displayVal) {
+      const num = parseFloat(displayVal);
+      if (isNaN(num)) return 0;
+      return state.unit === 'lbs' ? Math.round((num / 2.20462) * 100) / 100 : num;
+    }
 
-    if (firebaseConfig && firebaseConfig.apiKey) {
-      try {
-        app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-        firebaseReady = true;
-      } catch (err) {
-        console.error("Firebase init error:", err);
+    function toDisplayLength(cm) {
+      if (cm === null || cm === undefined || isNaN(cm)) return null;
+      const val = state.unit === 'lbs' ? Number(cm) / 2.54 : Number(cm);
+      return Math.round(val * 10) / 10;
+    }
+
+    function toStorageCm(displayVal) {
+      if (displayVal === '' || displayVal === null || displayVal === undefined) return null;
+      const num = parseFloat(displayVal);
+      if (isNaN(num)) return null;
+      return state.unit === 'lbs' ? Math.round((num * 2.54) * 100) / 100 : num;
+    }
+
+    function calculateEpley1RM(weightKg, reps) {
+      const w = Number(weightKg) || 0;
+      const r = Number(reps) || 0;
+      if (w <= 0 || r <= 0) return 0;
+      if (r === 1) return w;
+      return Math.round(w * (1 + r / 30) * 10) / 10;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-slate-900 border-emerald-500/50 text-emerald-300',
+        error: 'bg-slate-900 border-rose-500/50 text-rose-300',
+        pr: 'bg-slate-900 border-amber-500/60 text-amber-300 amber-glow',
+        info: 'bg-slate-900 border-slate-700 text-slate-200'
+      };
+      const icons = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        pr: 'trophy',
+        info: 'info'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md text-xs font-semibold transition-all duration-300 transform translate-y-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i data-lucide="${icons[type] || icons.info}" class="w-4 h-4 shrink-0"></i>
+        <span class="flex-1 leading-snug">${message}</span>
+      `;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    function showCustomConfirm({ title, message, confirmText = 'Confirm', isDanger = false, onConfirm }) {
+      const modal = document.getElementById('custom-modal');
+      const titleEl = document.getElementById('modal-title');
+      const msgEl = document.getElementById('modal-message');
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      const cancelBtn = document.getElementById('modal-cancel-btn');
+      const iconBg = document.getElementById('modal-icon-bg');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      confirmBtn.textContent = confirmText;
+
+      if (isDanger) {
+        confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-bold transition';
+        iconBg.className = 'w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center';
+      } else {
+        confirmBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition';
+        iconBg.className = 'w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center';
       }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      cancelBtn.onclick = close;
+      confirmBtn.onclick = () => {
+        close();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+    }
+
+    function getRegisteredUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveRegisteredUsers(usersMap) {
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersMap));
+    }
+
+    function getUserDataKey(email) {
+      return `ironforge_data_${email.toLowerCase().trim()}`;
+    }
+
+    function loadUserTrainingData(email) {
+      try {
+        const raw = localStorage.getItem(getUserDataKey(email));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            workouts: Array.isArray(parsed.workouts) ? parsed.workouts : [],
+            measurements: Array.isArray(parsed.measurements) ? parsed.measurements : []
+          };
+        }
+      } catch (e) {
+        console.warn("Error reading user data:", e);
+      }
+      return { workouts: [], measurements: [] };
+    }
+
+    function saveUserTrainingData() {
+      if (!state.user || !state.user.email) return;
+      const payload = {
+        workouts: state.workouts,
+        measurements: state.measurements
+      };
+      localStorage.setItem(getUserDataKey(state.user.email), JSON.stringify(payload));
     }
 
     // -----------------------------------------------------------------------
@@ -808,10 +885,12 @@
       { name: "Seated Dumbbell Shoulder Press", muscle: "Shoulders" },
       { name: "Dumbbell Lateral Raise", muscle: "Shoulders" },
       { name: "Reverse Pec Deck (Rear Delt)", muscle: "Shoulders" },
-      { name: "Barbell Bicep Curl", muscle: "Arms" },
-      { name: "Incline Dumbbell Curl", muscle: "Arms" },
-      { name: "Cable Tricep Pushdown", muscle: "Arms" },
-      { name: "EZ-Bar Skullcrushers", muscle: "Arms" },
+      { name: "Barbell Bicep Curl", muscle: "Biceps" },
+      { name: "Incline Dumbbell Curl", muscle: "Biceps" },
+      { name: "Hammer Curls", muscle: "Biceps" },
+      { name: "Cable Tricep Pushdown", muscle: "Triceps" },
+      { name: "EZ-Bar Skullcrushers", muscle: "Triceps" },
+      { name: "Overhead Cable Tricep Extension", muscle: "Triceps" },
       { name: "Hanging Leg Raise", muscle: "Core" },
       { name: "Cable Crunch", muscle: "Core" }
     ];
@@ -823,7 +902,7 @@
           { name: "Barbell Bench Press", muscle: "Chest", sets: [{ weight: 80, reps: 8, rpe: 8, completed: false }, { weight: 80, reps: 8, rpe: 8.5, completed: false }, { weight: 80, reps: 7, rpe: 9, completed: false }] },
           { name: "Incline Dumbbell Press", muscle: "Chest", sets: [{ weight: 30, reps: 10, rpe: 8, completed: false }, { weight: 30, reps: 10, rpe: 8.5, completed: false }, { weight: 30, reps: 9, rpe: 9, completed: false }] },
           { name: "Dumbbell Lateral Raise", muscle: "Shoulders", sets: [{ weight: 14, reps: 15, rpe: 8.5, completed: false }, { weight: 14, reps: 14, rpe: 9, completed: false }, { weight: 14, reps: 12, rpe: 9.5, completed: false }] },
-          { name: "Cable Tricep Pushdown", muscle: "Arms", sets: [{ weight: 35, reps: 12, rpe: 8, completed: false }, { weight: 35, reps: 12, rpe: 9, completed: false }] }
+          { name: "Cable Tricep Pushdown", muscle: "Triceps", sets: [{ weight: 35, reps: 12, rpe: 8, completed: false }, { weight: 35, reps: 12, rpe: 9, completed: false }] }
         ]
       },
       "Pull": {
@@ -832,7 +911,7 @@
           { name: "Barbell Bent-Over Row", muscle: "Back", sets: [{ weight: 85, reps: 8, rpe: 8, completed: false }, { weight: 85, reps: 8, rpe: 8.5, completed: false }, { weight: 85, reps: 8, rpe: 9, completed: false }] },
           { name: "Lat Pulldown (Wide Grip)", muscle: "Back", sets: [{ weight: 65, reps: 10, rpe: 8, completed: false }, { weight: 65, reps: 10, rpe: 8.5, completed: false }, { weight: 65, reps: 9, rpe: 9, completed: false }] },
           { name: "Reverse Pec Deck (Rear Delt)", muscle: "Shoulders", sets: [{ weight: 45, reps: 15, rpe: 8.5, completed: false }, { weight: 45, reps: 14, rpe: 9, completed: false }] },
-          { name: "Barbell Bicep Curl", muscle: "Arms", sets: [{ weight: 35, reps: 10, rpe: 8, completed: false }, { weight: 35, reps: 10, rpe: 9, completed: false }] }
+          { name: "Barbell Bicep Curl", muscle: "Biceps", sets: [{ weight: 35, reps: 10, rpe: 8, completed: false }, { weight: 35, reps: 10, rpe: 9, completed: false }] }
         ]
       },
       "Legs": {
@@ -850,7 +929,7 @@
           { name: "Barbell Bench Press", muscle: "Chest", sets: [{ weight: 85, reps: 6, rpe: 8.5, completed: false }, { weight: 85, reps: 6, rpe: 9, completed: false }] },
           { name: "Weighted Pull-Ups", muscle: "Back", sets: [{ weight: 15, reps: 8, rpe: 8, completed: false }, { weight: 15, reps: 8, rpe: 9, completed: false }] },
           { name: "Overhead Press", muscle: "Shoulders", sets: [{ weight: 55, reps: 8, rpe: 8.5, completed: false }, { weight: 55, reps: 7, rpe: 9, completed: false }] },
-          { name: "EZ-Bar Skullcrushers", muscle: "Arms", sets: [{ weight: 35, reps: 10, rpe: 8.5, completed: false }, { weight: 35, reps: 10, rpe: 9, completed: false }] }
+          { name: "EZ-Bar Skullcrushers", muscle: "Triceps", sets: [{ weight: 35, reps: 10, rpe: 8.5, completed: false }, { weight: 35, reps: 10, rpe: 9, completed: false }] }
         ]
       },
       "Full Body": {
@@ -870,7 +949,7 @@
     const state = {
       user: null,
       authMode: 'login',
-      unit: 'kg', // 'kg' or 'lbs' (all internal data stored in kg & cm, converted on display)
+      unit: 'kg',
       workouts: [],
       measurements: [],
       activeWorkout: {
@@ -879,418 +958,168 @@
         notes: "",
         exercises: JSON.parse(JSON.stringify(WORKOUT_TEMPLATES["Push"].exercises))
       },
-      unsubWorkouts: null,
-      unsubMeasurements: null,
       strengthChartInstance: null,
       bodyChartInstance: null
     };
 
     // -----------------------------------------------------------------------
-    // 3. UNIT CONVERSION & FORMATTING HELPERS
-    // -----------------------------------------------------------------------
-    function toDisplayWeight(kgVal) {
-      if (kgVal === null || kgVal === undefined || isNaN(kgVal)) return 0;
-      const val = state.unit === 'lbs' ? kgVal * 2.20462 : kgVal;
-      return Math.round(val * 10) / 10;
-    }
-
-    function toStorageKg(displayVal) {
-      const num = parseFloat(displayVal);
-      if (isNaN(num)) return 0;
-      return state.unit === 'lbs' ? Math.round((num / 2.20462) * 100) / 100 : num;
-    }
-
-    function toDisplayLength(cmVal) {
-      if (cmVal === null || cmVal === undefined || isNaN(cmVal)) return null;
-      const val = state.unit === 'lbs' ? cmVal / 2.54 : cmVal;
-      return Math.round(val * 10) / 10;
-    }
-
-    function toStorageCm(displayVal) {
-      const num = parseFloat(displayVal);
-      if (isNaN(num)) return null;
-      return state.unit === 'lbs' ? Math.round((num * 2.54) * 10) / 10 : num;
-    }
-
-    function calculateEpley1RM(weightKg, reps) {
-      if (!weightKg || !reps) return 0;
-      if (reps === 1) return weightKg;
-      return weightKg * (1 + reps / 30);
-    }
-
-    // -----------------------------------------------------------------------
-    // 4. TOAST & CUSTOM MODAL UI (NO alert() / confirm())
-    // -----------------------------------------------------------------------
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-slate-900 border-emerald-500/50 text-emerald-300',
-        pr: 'bg-slate-900 border-amber-400 text-amber-300 amber-glow',
-        error: 'bg-slate-900 border-rose-500/60 text-rose-300',
-        info: 'bg-slate-900 border-sky-500/50 text-sky-300'
-      };
-      const icons = {
-        success: 'check-circle-2',
-        pr: 'trophy',
-        error: 'alert-circle',
-        info: 'info'
-      };
-
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-semibold transition-all duration-300 transform translate-y-0 ${colors[type] || colors.info}`;
-      toast.innerHTML = `
-        <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i>
-        <span class="flex-1 leading-snug">${message}</span>
-      `;
-      container.appendChild(toast);
-      lucide.createIcons();
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(-8px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3600);
-    }
-
-    function showCustomConfirm({ title, message, confirmText = "Confirm", isDanger = false, onConfirm }) {
-      const modal = document.getElementById('custom-modal');
-      const titleEl = document.getElementById('modal-title');
-      const msgEl = document.getElementById('modal-message');
-      const confirmBtn = document.getElementById('modal-confirm-btn');
-      const cancelBtn = document.getElementById('modal-cancel-btn');
-      const iconBg = document.getElementById('modal-icon-bg');
-
-      titleEl.textContent = title;
-      msgEl.textContent = message;
-      confirmBtn.textContent = confirmText;
-
-      if (isDanger) {
-        confirmBtn.className = "px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-bold transition";
-        iconBg.className = "w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center";
-      } else {
-        confirmBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition";
-        iconBg.className = "w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center";
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      const close = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      };
-
-      cancelBtn.onclick = close;
-      confirmBtn.onclick = () => {
-        close();
-        if (onConfirm) onConfirm();
-      };
-    }
-
-    // -----------------------------------------------------------------------
-    // 5. AUTHENTICATION FLOW (EMAIL, GOOGLE, GUEST/DEMO + SAMPLE SEEDING)
+    // 5. AUTHENTICATION FLOW (EMAIL & PASSWORD ONLY — ZERO DEMO FALLBACKS)
     // -----------------------------------------------------------------------
     window.switchAuthMode = function(mode) {
       state.authMode = mode;
       const loginTab = document.getElementById('tab-login');
       const signupTab = document.getElementById('tab-signup');
       const nameField = document.getElementById('signup-name-field');
+      const nameInput = document.getElementById('auth-name');
       const submitBtn = document.getElementById('email-submit-btn');
 
       if (mode === 'login') {
         loginTab.className = "py-2.5 text-sm font-semibold rounded-lg bg-slate-800 text-white shadow transition";
         signupTab.className = "py-2.5 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition";
         nameField.classList.add('hidden');
+        nameInput.required = false;
         submitBtn.querySelector('span').textContent = "Sign In to Locker Room";
       } else {
         signupTab.className = "py-2.5 text-sm font-semibold rounded-lg bg-slate-800 text-white shadow transition";
         loginTab.className = "py-2.5 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition";
         nameField.classList.remove('hidden');
+        nameInput.required = true;
         submitBtn.querySelector('span').textContent = "Create Athlete Account";
       }
     };
 
-    document.getElementById('email-auth-form').addEventListener('submit', async (e) => {
+    document.getElementById('email-auth-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
       const password = document.getElementById('auth-password').value;
-      const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
+      const fullName = document.getElementById('auth-name').value.trim();
+      const rememberMe = document.getElementById('auth-remember').checked;
 
-      if (!firebaseReady) {
-        // Fallback in-memory session if environment lacks Firebase keys
-        activateInMemoryUser({ uid: 'local-' + btoa(email).slice(0, 10), displayName: name, email, isAnonymous: false });
+      if (!email || !password) {
+        showToast("Please enter both your email and password.", 'error');
         return;
       }
 
-      try {
-        if (state.authMode === 'signup') {
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await updateProfile(cred.user, { displayName: name });
-          showToast(`Welcome to IronForge, ${name}!`, 'success');
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-          showToast("Signed in successfully!", 'success');
+      const users = getRegisteredUsers();
+
+      if (state.authMode === 'signup') {
+        if (!fullName) {
+          showToast("Please enter your full name to create an account.", 'error');
+          return;
         }
-      } catch (err) {
-        showToast(err.message.replace('Firebase:', '').trim(), 'error');
-      }
-    });
-
-    document.getElementById('google-signin-btn').addEventListener('click', async () => {
-      if (!firebaseReady) {
-        activateInMemoryUser({ uid: 'google-demo-athlete', displayName: 'Jordan Steele', email: 'jordan@ironforge.fit', isAnonymous: false });
-        return;
-      }
-      try {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
-        showToast("Signed in with Google!", 'success');
-      } catch (err) {
-        showToast(err.message.replace('Firebase:', '').trim(), 'error');
-      }
-    });
-
-    document.getElementById('guest-signin-btn').addEventListener('click', async () => {
-      if (!firebaseReady) {
-        activateInMemoryUser({ uid: 'guest-athlete-01', displayName: 'Guest Athlete', email: 'guest@ironforge.fit', isAnonymous: true });
-        return;
-      }
-      try {
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
+        if (users[email]) {
+          showToast("An account with this email already exists. Switch to Log In.", 'error');
+          return;
         }
-        showToast("Entered Demo Locker Room!", 'info');
-      } catch (err) {
-        showToast(err.message.replace('Firebase:', '').trim(), 'error');
+
+        const newUser = {
+          email,
+          displayName: fullName,
+          password,
+          createdAt: new Date().toISOString()
+        };
+        users[email] = newUser;
+        saveRegisteredUsers(users);
+        completeUserLogin(newUser, rememberMe, true);
+      } else {
+        const existingUser = users[email];
+        if (!existingUser) {
+          showToast("No account found with this email. Click 'Create Account' first.", 'error');
+          return;
+        }
+        if (existingUser.password !== password) {
+          showToast("Incorrect password. Please try again.", 'error');
+          return;
+        }
+        completeUserLogin(existingUser, rememberMe, false);
       }
     });
+
+    function completeUserLogin(userRecord, rememberMe, isNewAccount) {
+      state.user = {
+        email: userRecord.email,
+        displayName: userRecord.displayName
+      };
+
+      if (rememberMe) {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state.user));
+      } else {
+        sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state.user));
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+      }
+
+      const data = loadUserTrainingData(userRecord.email);
+      state.workouts = data.workouts.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      state.measurements = data.measurements.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      setupAuthenticatedUI(state.user);
+      refreshAllViews();
+      navigateTo('dashboard');
+
+      document.getElementById('email-auth-form').reset();
+      document.getElementById('auth-remember').checked = true;
+
+      const firstName = userRecord.displayName.split(' ')[0];
+      showToast(
+        isNewAccount
+          ? `Account created! Welcome to IronForge, ${firstName}!`
+          : `Welcome back, ${firstName}! Your progress has been loaded.`,
+        'success'
+      );
+    }
 
     window.handleLogout = function() {
       showCustomConfirm({
         title: "Sign Out of IronForge?",
-        message: "Your progress is safely stored in your private athlete profile. You can log back in anytime.",
+        message: "Your workouts, PRs, and measurements remain saved to your account. Log back in anytime with your email and password.",
         confirmText: "Log Out",
-        onConfirm: async () => {
-          if (state.unsubWorkouts) state.unsubWorkouts();
-          if (state.unsubMeasurements) state.unsubMeasurements();
-          if (firebaseReady && auth.currentUser) {
-            await signOut(auth);
-          } else {
-            state.user = null;
-            document.getElementById('app-shell').classList.add('hidden');
-            document.getElementById('auth-screen').classList.remove('hidden');
-          }
+        onConfirm: () => {
+          state.user = null;
+          state.workouts = [];
+          state.measurements = [];
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          sessionStorage.removeItem(SESSION_STORAGE_KEY);
+          document.getElementById('app-shell').classList.add('hidden');
+          document.getElementById('auth-screen').classList.remove('hidden');
           showToast("Logged out successfully.", 'info');
         }
       });
     };
 
-    // Listen to Firebase Auth State
-    if (firebaseReady) {
-      onAuthStateChanged(auth, async (user) => {
-        if (user) {
-          state.user = user;
-          setupAuthenticatedUI(user);
-          await seedInitialSampleDataIfEmpty(user.uid);
-          subscribeToUserCollections(user.uid);
-        } else {
-          state.user = null;
-          document.getElementById('app-shell').classList.add('hidden');
-          document.getElementById('auth-screen').classList.remove('hidden');
-        }
-      });
-    }
-
-    function activateInMemoryUser(mockUser) {
-      state.user = mockUser;
-      setupAuthenticatedUI(mockUser);
-      state.workouts = getSampleWorkouts();
-      state.measurements = getSampleMeasurements();
-      refreshAllViews();
-      showToast(`Signed in as ${mockUser.displayName}`, 'success');
-    }
-
     function setupAuthenticatedUI(user) {
-      const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Guest Athlete');
+      const displayName = user.displayName || user.email.split('@')[0];
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
 
       document.getElementById('user-display-name').textContent = displayName;
-      document.getElementById('dash-athlete-name').textContent = displayName.split(' ')[0];
-      document.getElementById('user-id-badge').textContent = user.isAnonymous ? 'Demo Session' : (user.email || user.uid.slice(0, 12));
+      document.getElementById('dash-athlete-name').textContent = displayName.split(' ')[0].toUpperCase();
+      document.getElementById('user-id-badge').textContent = user.email;
 
       const avatarEl = document.getElementById('user-avatar');
-      if (user.photoURL) {
-        avatarEl.innerHTML = `<img src="${user.photoURL}" alt="${displayName}" class="w-full h-full object-cover" />`;
-      } else {
-        avatarEl.textContent = displayName.charAt(0).toUpperCase();
-      }
+      avatarEl.textContent = displayName.charAt(0).toUpperCase();
     }
 
-    // -----------------------------------------------------------------------
-    // 6. SAMPLE DATA GENERATOR & FIRESTORE STRICT PATH SYNC
-    // -----------------------------------------------------------------------
-    function daysAgoISO(days) {
-      const d = new Date();
-      d.setDate(d.getDate() - days);
-      return d.toISOString().split('T')[0];
-    }
-
-    function getSampleWorkouts() {
-      return [
-        {
-          id: 'sample-w1',
-          isSample: true,
-          title: "Push Hypertrophy A",
-          date: daysAgoISO(24),
-          durationMinutes: 64,
-          notes: "Baseline mesocycle week 1. Smooth bar speed.",
-          exercises: [
-            { name: "Barbell Bench Press", muscle: "Chest", sets: [{ weight: 80, reps: 8, rpe: 8, completed: true }, { weight: 82.5, reps: 7, rpe: 8.5, completed: true }, { weight: 82.5, reps: 6, rpe: 9, completed: true }] },
-            { name: "Overhead Press", muscle: "Shoulders", sets: [{ weight: 50, reps: 8, rpe: 8, completed: true }, { weight: 52.5, reps: 7, rpe: 8.5, completed: true }] },
-            { name: "Cable Tricep Pushdown", muscle: "Arms", sets: [{ weight: 32.5, reps: 12, rpe: 8.5, completed: true }, { weight: 35, reps: 11, rpe: 9, completed: true }] }
-          ]
-        },
-        {
-          id: 'sample-w2',
-          isSample: true,
-          title: "Legs & Posterior Chain",
-          date: daysAgoISO(19),
-          durationMinutes: 72,
-          notes: "Deep squats, controlled eccentric.",
-          exercises: [
-            { name: "Barbell Back Squat", muscle: "Legs", sets: [{ weight: 110, reps: 8, rpe: 8, completed: true }, { weight: 115, reps: 6, rpe: 8.5, completed: true }, { weight: 115, reps: 6, rpe: 9, completed: true }] },
-            { name: "Romanian Deadlift (RDL)", muscle: "Legs", sets: [{ weight: 95, reps: 8, rpe: 8, completed: true }, { weight: 100, reps: 8, rpe: 8.5, completed: true }] }
-          ]
-        },
-        {
-          id: 'sample-w3',
-          isSample: true,
-          title: "Pull & Back Thickness",
-          date: daysAgoISO(12),
-          durationMinutes: 68,
-          notes: "Deadlifts felt locked in.",
-          exercises: [
-            { name: "Conventional Deadlift", muscle: "Back", sets: [{ weight: 140, reps: 5, rpe: 8, completed: true }, { weight: 150, reps: 5, rpe: 8.5, completed: true }, { weight: 155, reps: 4, rpe: 9, completed: true }] },
-            { name: "Lat Pulldown (Wide Grip)", muscle: "Back", sets: [{ weight: 65, reps: 10, rpe: 8, completed: true }, { weight: 70, reps: 9, rpe: 9, completed: true }] }
-          ]
-        },
-        {
-          id: 'sample-w4',
-          isSample: true,
-          title: "Push Strength Peak",
-          date: daysAgoISO(4),
-          durationMinutes: 70,
-          notes: "Hit a new Bench Press PR!",
-          exercises: [
-            { name: "Barbell Bench Press", muscle: "Chest", sets: [{ weight: 85, reps: 8, rpe: 8.5, completed: true }, { weight: 90, reps: 6, rpe: 9, completed: true }, { weight: 92.5, reps: 5, rpe: 9.5, completed: true }] },
-            { name: "Overhead Press", muscle: "Shoulders", sets: [{ weight: 55, reps: 8, rpe: 8.5, completed: true }, { weight: 57.5, reps: 6, rpe: 9, completed: true }] },
-            { name: "Dumbbell Lateral Raise", muscle: "Shoulders", sets: [{ weight: 15, reps: 14, rpe: 9, completed: true }, { weight: 15, reps: 13, rpe: 9.5, completed: true }] }
-          ]
-        },
-        {
-          id: 'sample-w5',
-          isSample: true,
-          title: "Legs Overload Session",
-          date: daysAgoISO(1),
-          durationMinutes: 75,
-          notes: "Squat progression moving smoothly.",
-          exercises: [
-            { name: "Barbell Back Squat", muscle: "Legs", sets: [{ weight: 120, reps: 6, rpe: 8.5, completed: true }, { weight: 125, reps: 5, rpe: 9, completed: true }] },
-            { name: "Conventional Deadlift", muscle: "Back", sets: [{ weight: 160, reps: 4, rpe: 9, completed: true }] }
-          ]
-        }
-      ];
-    }
-
-    function getSampleMeasurements() {
-      return [
-        { id: 'sample-m1', isSample: true, date: daysAgoISO(28), weight: 81.2, bodyFat: 14.8, shoulders: 121.0, chest: 104.5, waist: 80.5, arms: 39.5, thighs: 60.0 },
-        { id: 'sample-m2', isSample: true, date: daysAgoISO(21), weight: 81.8, bodyFat: 14.5, shoulders: 121.5, chest: 105.0, waist: 80.0, arms: 39.8, thighs: 60.4 },
-        { id: 'sample-m3', isSample: true, date: daysAgoISO(14), weight: 82.3, bodyFat: 14.1, shoulders: 122.0, chest: 105.8, waist: 79.5, arms: 40.1, thighs: 60.8 },
-        { id: 'sample-m4', isSample: true, date: daysAgoISO(7),  weight: 82.9, bodyFat: 13.8, shoulders: 122.4, chest: 106.3, waist: 79.2, arms: 40.4, thighs: 61.2 },
-        { id: 'sample-m5', isSample: true, date: daysAgoISO(1),  weight: 83.4, bodyFat: 13.5, shoulders: 123.0, chest: 107.0, waist: 78.8, arms: 40.8, thighs: 61.6 }
-      ];
-    }
-
-    async function seedInitialSampleDataIfEmpty(uid) {
-      if (!firebaseReady || !auth.currentUser) return;
+    function restoreSavedSession() {
+      const rawSession = localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
+      if (!rawSession) return;
       try {
-        const workoutsCol = collection(db, 'artifacts', appId, 'users', uid, 'workouts');
-        const measCol = collection(db, 'artifacts', appId, 'users', uid, 'measurements');
-        const existingW = await getDocs(workoutsCol);
-        const existingM = await getDocs(measCol);
-
-        if (existingW.empty && existingM.empty) {
-          for (const w of getSampleWorkouts()) {
-            const { id, ...data } = w;
-            await setDoc(doc(workoutsCol, id), data);
-          }
-          for (const m of getSampleMeasurements()) {
-            const { id, ...data } = m;
-            await setDoc(doc(measCol, id), data);
-          }
+        const savedUser = JSON.parse(rawSession);
+        const users = getRegisteredUsers();
+        if (savedUser && savedUser.email && users[savedUser.email]) {
+          state.user = {
+            email: users[savedUser.email].email,
+            displayName: users[savedUser.email].displayName
+          };
+          const data = loadUserTrainingData(state.user.email);
+          state.workouts = data.workouts.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+          state.measurements = data.measurements.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+          setupAuthenticatedUI(state.user);
+          refreshAllViews();
         }
-      } catch (err) {
-        console.warn("Sample data seed skipped:", err);
+      } catch (e) {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
       }
     }
-
-    function subscribeToUserCollections(uid) {
-      if (!firebaseReady || !auth.currentUser) return;
-
-      if (state.unsubWorkouts) state.unsubWorkouts();
-      if (state.unsubMeasurements) state.unsubMeasurements();
-
-      const workoutsCol = collection(db, 'artifacts', appId, 'users', uid, 'workouts');
-      const measCol = collection(db, 'artifacts', appId, 'users', uid, 'measurements');
-
-      state.unsubWorkouts = onSnapshot(workoutsCol, (snapshot) => {
-        state.workouts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        state.workouts.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        refreshAllViews();
-      }, (err) => {
-        console.error("Workouts sync error:", err);
-      });
-
-      state.unsubMeasurements = onSnapshot(measCol, (snapshot) => {
-        state.measurements = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        state.measurements.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        refreshAllViews();
-      }, (err) => {
-        console.error("Measurements sync error:", err);
-      });
-    }
-
-    window.confirmClearSampleData = function() {
-      showCustomConfirm({
-        title: "Clear Sample Training Data?",
-        message: "This will remove the pre-loaded sample workouts and body measurements so you can start with a completely clean slate.",
-        confirmText: "Clear Sample Data",
-        isDanger: true,
-        onConfirm: async () => {
-          const sampleW = state.workouts.filter(w => w.isSample);
-          const sampleM = state.measurements.filter(m => m.isSample);
-
-          if (firebaseReady && auth.currentUser) {
-            const uid = auth.currentUser.uid;
-            for (const w of sampleW) {
-              await deleteDoc(doc(db, 'artifacts', appId, 'users', uid, 'workouts', w.id));
-            }
-            for (const m of sampleM) {
-              await deleteDoc(doc(db, 'artifacts', appId, 'users', uid, 'measurements', m.id));
-            }
-          } else {
-            state.workouts = state.workouts.filter(w => !w.isSample);
-            state.measurements = state.measurements.filter(m => !m.isSample);
-            refreshAllViews();
-          }
-          showToast("Sample data cleared!", 'info');
-        }
-      });
-    };
 
     // -----------------------------------------------------------------------
     // 7. NAVIGATION & GLOBAL UNIT TOGGLE
@@ -1339,10 +1168,6 @@
     };
 
     function refreshAllViews() {
-      const hasSample = state.workouts.some(w => w.isSample) || state.measurements.some(m => m.isSample);
-      const clearBtn = document.getElementById('clear-sample-btn');
-      if (clearBtn) clearBtn.classList.toggle('hidden', !hasSample);
-
       renderDashboard();
       renderActiveWorkout();
       renderPhysiqueTable();
@@ -1394,9 +1219,9 @@
           const prev = sortedMeas[1];
           const diff = toDisplayWeight(latest.weight) - toDisplayWeight(prev.weight);
           const sign = diff > 0 ? '+' : '';
-          document.getElementById('kpi-weight-delta').textContent = `${sign}${diff.toFixed(1)} ${unit} since last check-in`;
+          document.getElementById('kpi-weight-delta').textContent = `${sign}${diff.toFixed(1)} ${unit} • Check-in ${latest.date}`;
         } else {
-          document.getElementById('kpi-weight-delta').textContent = latest.bodyFat ? `${latest.bodyFat}% Body Fat` : `Recorded ${latest.date}`;
+          document.getElementById('kpi-weight-delta').textContent = latest.bodyFat ? `${latest.bodyFat}% BF • ${latest.date}` : `Logged ${latest.date}`;
         }
       } else {
         document.getElementById('kpi-weight').textContent = `-- ${unit}`;
@@ -1883,6 +1708,7 @@
       }
 
       const payload = {
+        id: 'w-' + Date.now(),
         title,
         date,
         notes,
@@ -1891,20 +1717,11 @@
         createdAt: new Date().toISOString()
       };
 
-      if (firebaseReady && auth.currentUser) {
-        try {
-          const uid = auth.currentUser.uid;
-          await addDoc(collection(db, 'artifacts', appId, 'users', uid, 'workouts'), payload);
-          showToast("Workout saved to your cloud log!", 'success');
-        } catch (err) {
-          showToast("Save error: " + err.message, 'error');
-          return;
-        }
-      } else {
-        state.workouts.unshift({ id: 'local-w-' + Date.now(), ...payload });
-        refreshAllViews();
-        showToast("Workout saved!", 'success');
-      }
+      state.workouts.unshift(payload);
+      state.workouts.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      saveUserTrainingData();
+      refreshAllViews();
+      showToast("Workout saved to your personal log!", 'success');
 
       sessionSeconds = 0;
       navigateTo('dashboard');
@@ -1983,6 +1800,14 @@
       }
     };
 
+    window.adjustRestTimer = function(deltaSec) {
+      timerRemaining = Math.max(5, timerRemaining + deltaSec);
+      updateTimerUI();
+      if (!timerInterval) {
+        startRestTimer(timerRemaining);
+      }
+    };
+
     window.togglePauseTimer = function() {
       if (!timerInterval) return;
       timerPaused = !timerPaused;
@@ -2001,37 +1826,29 @@
     // -----------------------------------------------------------------------
     // 12. BODY MEASUREMENTS & PHYSIQUE TRACKER
     // -----------------------------------------------------------------------
-    document.getElementById('physique-form').addEventListener('submit', async (e) => {
+    document.getElementById('physique-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const date = document.getElementById('meas-date').value;
       const weightVal = document.getElementById('meas-weight').value;
       const bfVal = document.getElementById('meas-bf').value;
 
       const payload = {
+        id: 'm-' + Date.now(),
         date,
         weight: toStorageKg(weightVal),
         bodyFat: bfVal ? parseFloat(bfVal) : null,
-        shoulders: toStorageCm(document.getElementById('meas-shoulders').value),
         chest: toStorageCm(document.getElementById('meas-chest').value),
         waist: toStorageCm(document.getElementById('meas-waist').value),
         arms: toStorageCm(document.getElementById('meas-arms').value),
-        thighs: toStorageCm(document.getElementById('meas-thighs').value)
+        thighs: toStorageCm(document.getElementById('meas-thighs').value),
+        calves: toStorageCm(document.getElementById('meas-calves').value)
       };
 
-      if (firebaseReady && auth.currentUser) {
-        try {
-          const uid = auth.currentUser.uid;
-          await addDoc(collection(db, 'artifacts', appId, 'users', uid, 'measurements'), payload);
-          showToast("Body check-in saved!", 'success');
-        } catch (err) {
-          showToast("Error saving check-in: " + err.message, 'error');
-        }
-      } else {
-        state.measurements.unshift({ id: 'local-m-' + Date.now(), ...payload });
-        state.measurements.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-        refreshAllViews();
-        showToast("Body check-in saved!", 'success');
-      }
+      state.measurements.unshift(payload);
+      state.measurements.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      saveUserTrainingData();
+      refreshAllViews();
+      showToast("Body check-in saved!", 'success');
 
       e.target.reset();
       document.getElementById('meas-date').value = new Date().toISOString().split('T')[0];
@@ -2049,11 +1866,32 @@
 
     function renderPhysiqueTable() {
       const tbody = document.getElementById('physique-history-tbody');
+      const summaryCards = document.getElementById('physique-summary-cards');
       if (!tbody) return;
 
       const sorted = [...state.measurements].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       const wUnit = state.unit;
       const lUnit = state.unit === 'kg' ? 'cm' : 'in';
+
+      if (summaryCards) {
+        const latest = sorted[0] || {};
+        const prev = sorted[1] || {};
+        const items = [
+          { label: 'Weight', val: latest.weight != null ? `${toDisplayWeight(latest.weight)} ${wUnit}` : '--', delta: formatDeltaBadge(toDisplayWeight(latest.weight), prev.weight != null ? toDisplayWeight(prev.weight) : null) },
+          { label: 'Body Fat', val: latest.bodyFat != null ? `${latest.bodyFat}%` : '--', delta: formatDeltaBadge(latest.bodyFat, prev.bodyFat, true) },
+          { label: 'Chest', val: latest.chest != null ? `${toDisplayLength(latest.chest)} ${lUnit}` : '--', delta: formatDeltaBadge(toDisplayLength(latest.chest), toDisplayLength(prev.chest)) },
+          { label: 'Waist', val: latest.waist != null ? `${toDisplayLength(latest.waist)} ${lUnit}` : '--', delta: formatDeltaBadge(toDisplayLength(latest.waist), toDisplayLength(prev.waist), true) },
+          { label: 'Arms', val: latest.arms != null ? `${toDisplayLength(latest.arms)} ${lUnit}` : '--', delta: formatDeltaBadge(toDisplayLength(latest.arms), toDisplayLength(prev.arms)) },
+          { label: 'Thighs', val: latest.thighs != null ? `${toDisplayLength(latest.thighs)} ${lUnit}` : '--', delta: formatDeltaBadge(toDisplayLength(latest.thighs), toDisplayLength(prev.thighs)) },
+          { label: 'Calves', val: latest.calves != null ? `${toDisplayLength(latest.calves)} ${lUnit}` : '--', delta: formatDeltaBadge(toDisplayLength(latest.calves), toDisplayLength(prev.calves)) }
+        ];
+        summaryCards.innerHTML = items.map(item => `
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${item.label}</div>
+            <div class="font-display text-lg font-bold text-white mt-1">${item.val} ${item.delta}</div>
+          </div>
+        `).join('');
+      }
 
       if (sorted.length === 0) {
         tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-xs text-slate-500">No body measurements logged yet. Use the form above to record your check-in.</td></tr>`;
@@ -2064,9 +1902,6 @@
         const prev = sorted[idx + 1] || null;
         const w = toDisplayWeight(m.weight);
         const prevW = prev ? toDisplayWeight(prev.weight) : null;
-
-        const sh = toDisplayLength(m.shoulders);
-        const prevSh = prev ? toDisplayLength(prev.shoulders) : null;
 
         const ch = toDisplayLength(m.chest);
         const prevCh = prev ? toDisplayLength(prev.chest) : null;
@@ -2080,16 +1915,19 @@
         const th = toDisplayLength(m.thighs);
         const prevTh = prev ? toDisplayLength(prev.thighs) : null;
 
+        const ca = toDisplayLength(m.calves);
+        const prevCa = prev ? toDisplayLength(prev.calves) : null;
+
         return `
           <tr class="hover:bg-slate-800/30 transition">
             <td class="py-3 px-4 font-mono text-xs text-slate-300">${m.date}</td>
             <td class="py-3 px-4 font-bold text-white">${w} ${wUnit} ${formatDeltaBadge(w, prevW)}</td>
             <td class="py-3 px-4 text-slate-300">${m.bodyFat !== null && m.bodyFat !== undefined ? m.bodyFat + '%' : '--'} ${formatDeltaBadge(m.bodyFat, prev ? prev.bodyFat : null, true)}</td>
-            <td class="py-3 px-4 text-slate-300">${sh !== null ? sh + lUnit : '--'} ${formatDeltaBadge(sh, prevSh)}</td>
             <td class="py-3 px-4 text-slate-300">${ch !== null ? ch + lUnit : '--'} ${formatDeltaBadge(ch, prevCh)}</td>
             <td class="py-3 px-4 text-slate-300">${wa !== null ? wa + lUnit : '--'} ${formatDeltaBadge(wa, prevWa, true)}</td>
             <td class="py-3 px-4 text-slate-300">${ar !== null ? ar + lUnit : '--'} ${formatDeltaBadge(ar, prevAr)}</td>
             <td class="py-3 px-4 text-slate-300">${th !== null ? th + lUnit : '--'} ${formatDeltaBadge(th, prevTh)}</td>
+            <td class="py-3 px-4 text-slate-300">${ca !== null ? ca + lUnit : '--'} ${formatDeltaBadge(ca, prevCa)}</td>
             <td class="py-3 px-4 text-right">
               <button onclick="deleteMeasurementEntry('${m.id}')" class="text-slate-500 hover:text-rose-400 p-1 transition" title="Delete Entry">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -2102,13 +1940,10 @@
       lucide.createIcons();
     }
 
-    window.deleteMeasurementEntry = async function(id) {
-      if (firebaseReady && auth.currentUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'measurements', id));
-      } else {
-        state.measurements = state.measurements.filter(m => m.id !== id);
-        refreshAllViews();
-      }
+    window.deleteMeasurementEntry = function(id) {
+      state.measurements = state.measurements.filter(m => m.id !== id);
+      saveUserTrainingData();
+      refreshAllViews();
       showToast("Entry deleted.", 'info');
     };
 
@@ -2138,9 +1973,11 @@
       container.innerHTML = filtered.map((w, idx) => {
         let volKg = 0;
         let totalSets = 0;
+        let prCount = 0;
         (w.exercises || []).forEach(ex => {
           (ex.sets || []).forEach(s => {
             totalSets++;
+            if (s.isPR) prCount++;
             volKg += (Number(s.weight) || 0) * (Number(s.reps) || 0);
           });
         });
@@ -2149,9 +1986,10 @@
           <details class="group bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden" ${idx === 0 ? 'open' : ''}>
             <summary class="p-5 cursor-pointer list-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-800/30 transition">
               <div>
-                <div class="flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
                   <span class="font-mono text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-md">${w.date}</span>
                   <h3 class="font-bold text-white text-base">${w.title}</h3>
+                  ${prCount > 0 ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[11px] font-bold">🏆 ${prCount} PR${prCount > 1 ? 's' : ''}</span>` : ''}
                 </div>
                 ${w.notes ? `<p class="text-xs text-slate-400 mt-1">${w.notes}</p>` : ''}
               </div>
@@ -2205,13 +2043,10 @@
         message: "Are you sure you want to permanently delete this logged workout?",
         confirmText: "Delete",
         isDanger: true,
-        onConfirm: async () => {
-          if (firebaseReady && auth.currentUser) {
-            await deleteDoc(doc(db, 'artifacts', appId, 'users', auth.currentUser.uid, 'workouts', id));
-          } else {
-            state.workouts = state.workouts.filter(w => w.id !== id);
-            refreshAllViews();
-          }
+        onConfirm: () => {
+          state.workouts = state.workouts.filter(w => w.id !== id);
+          saveUserTrainingData();
+          refreshAllViews();
           showToast("Workout deleted.", 'info');
         }
       });
@@ -2226,6 +2061,7 @@
       document.getElementById('meas-date').value = todayISO;
       populateExerciseDropdown();
       renderActiveWorkout();
+      restoreSavedSession();
       lucide.createIcons();
     });
   </script>
